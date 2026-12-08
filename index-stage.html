@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="site-logo">CleverPush</span>
+      <nav class="site-header-icons">
+        <a href="#">Search</a>
+        <a href="#">Shop</a>
+        <a href="#">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <h1>Home — CleverPush SDK (local)</h1>
+
+  <button class="product-actions__add-to-cart" type="button">Add to Cart</button>
+
+  <p><a href="./thankyou-stage.html">Place order (go to thank-you page)</a></p>
+
+  <script src="https://static.cleverpush.com/sdk/cleverpush.js"></script>
+
+  <script>
+    CleverPush.init({
+      channelId: "fxHboRSs9WN5ixgmD",
+      apiEndpoint: 'https://api-stage.cleverpush.com',
+      loadConfig: true,
+      showNotificationBell: true,
+      debug: true,
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank you</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="site-logo">CleverPush</span>
+    </div>
+  </header>
+
+  <h1>Thank you for your order</h1>
+  <p>Path: <code>/checkout/thankyou</code></p>
+  <pre id="purchase-log"></pre>
+
+  <script>
+    // Simulates the shop: the order total ("cbr-purchase") is pushed to dataLayer AFTER the page loaded.
+    // Add ?delay=0 to push immediately, or ?delay=never to never push it. Default: 3000 ms.
+    window.dataLayer = window.dataLayer || [];
+    var delayParam = new URLSearchParams(location.search).get('delay') || '3000';
+    var logEl = document.getElementById('purchase-log');
+    var startedAt = Date.now();
+
+    if (delayParam === 'never') {
+      logEl.textContent = 'cbr-purchase is never pushed';
+    } else {
+      setTimeout(function () {
+        window.dataLayer.push({ event: 'cbr-purchase', totalBrutto: '129.90' });
+        logEl.textContent = 'cbr-purchase pushed after ' + (Date.now() - startedAt) + ' ms (totalBrutto 129.90)';
+      }, parseInt(delayParam, 10));
+    }
+  </script>
+
+  <script src="https://static.cleverpush.com/sdk/cleverpush.js"></script>
+
+  <script>
+    CleverPush.init({
+      // Same channel as index.html, so the conversion event is in the same channel config
+      channelId: "fxHboRSs9WN5ixgmD",
+      apiEndpoint: 'https://api-stage.cleverpush.com',
+      loadConfig: true,
+      showNotificationBell: true,
+      debug: true,
+    });
+  </script>
+</body>
+
+</html>
